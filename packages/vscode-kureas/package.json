@@ -1,0 +1,224 @@
+{
+  "name": "kureas-pra",
+  "displayName": "KUREAS PRA Workbench",
+  "description": "Probabilistic Risk Assessment (PRA) IDE extension powered by KUREAS-QUANT, KUREAS-HOWITWORKS, KUREAS-WISE, KUREAS-SAPHIRE, and MCP AI tools.",
+  "version": "0.1.0",
+  "publisher": "kureas-community",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Visualization",
+    "Other"
+  ],
+  "keywords": [
+    "PRA",
+    "fault tree",
+    "event tree",
+    "reliability",
+    "SAPHIRE",
+    "KUREAS",
+    "nuclear",
+    "MCP"
+  ],
+  "activationEvents": [
+    "onLanguage:kureas-htsw",
+    "onLanguage:kureas-wise",
+    "onLanguage:kureas-saphire",
+    "onView:kureas.systemsView",
+    "workspaceContains:**/manifest.json",
+    "workspaceContains:**/*.KNOW_PROJECT",
+    "workspaceContains:**/*.KNOW_SYS",
+    "workspaceContains:**/*.KNOW_FTL",
+    "workspaceContains:**/*.htsw",
+    "workspaceContains:**/*.wise"
+  ],
+  "main": "./src/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "kureas-htsw",
+        "aliases": [
+          "KUREAS How the System Works (HtSW)",
+          "htsw"
+        ],
+        "extensions": [
+          ".htsw"
+        ],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "kureas-wise",
+        "aliases": [
+          "KUREAS WISE Evaluation Script",
+          "wise"
+        ],
+        "extensions": [
+          ".wise"
+        ],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "kureas-saphire",
+        "aliases": [
+          "SAPHIRE MAR-D Logic",
+          "saphire-ftl"
+        ],
+        "extensions": [
+          ".ftl",
+          ".FTL",
+          ".etl",
+          ".ETL",
+          ".bei",
+          ".BEI",
+          ".bed",
+          ".BED",
+          ".ftc",
+          ".FTC",
+          ".sqc",
+          ".SQC"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "kureas-htsw",
+        "scopeName": "source.kureas-htsw",
+        "path": "./syntaxes/htsw.tmLanguage.json"
+      },
+      {
+        "language": "kureas-wise",
+        "scopeName": "source.kureas-wise",
+        "path": "./syntaxes/wise.tmLanguage.json"
+      },
+      {
+        "language": "kureas-saphire",
+        "scopeName": "source.kureas-saphire",
+        "path": "./syntaxes/saphire.tmLanguage.json"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "kureas-workbench",
+          "title": "KUREAS PRA",
+          "icon": "media/kureas-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "kureas-workbench": [
+        {
+          "id": "kureas.systemsView",
+          "name": "Models & Systems"
+        },
+        {
+          "id": "kureas.cutSetsView",
+          "name": "Cut Sets & Importance"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "kureas.refreshExplorer",
+        "title": "KUREAS: Refresh Models Explorer",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "kureas.openFaultTree",
+        "title": "KUREAS: Open Interactive Fault Tree & Analysis Panel",
+        "icon": "$(type-hierarchy-sub)"
+      },
+      {
+        "command": "kureas.solveActive",
+        "title": "KUREAS: Solve System (KUREAS-QUANT)",
+        "icon": "$(play)"
+      },
+      {
+        "command": "kureas.runWiseScript",
+        "title": "KUREAS: Run WISE Evaluation Script",
+        "icon": "$(run-all)"
+      },
+      {
+        "command": "kureas.unpackProject",
+        "title": "KUREAS: Unpack .KNOW_PROJECT to Git-Friendly Workspace"
+      },
+      {
+        "command": "kureas.packProject",
+        "title": "KUREAS: Pack Workspace to .KNOW_PROJECT"
+      },
+      {
+        "command": "kureas.exportSaphire",
+        "title": "KUREAS: Export System to SAPHIRE MAR-D (.FTL / .BEI)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "kureas.refreshExplorer",
+          "when": "view == kureas.systemsView",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "kureas.openFaultTree",
+          "when": "view == kureas.systemsView && viewItem == kureasSystem",
+          "group": "inline"
+        },
+        {
+          "command": "kureas.exportSaphire",
+          "when": "view == kureas.systemsView && viewItem == kureasSystem"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "kureas.openFaultTree",
+          "when": "editorLangId == kureas-htsw",
+          "group": "navigation"
+        },
+        {
+          "command": "kureas.runWiseScript",
+          "when": "editorLangId == kureas-wise",
+          "group": "navigation"
+        }
+      ]
+    },
+    "mcpServerDefinitionProviders": [
+      {
+        "id": "kureas.mcpServerProvider",
+        "label": "KUREAS PRA Deterministic Engines (MCP)"
+      }
+    ],
+    "chatParticipants": [
+      {
+        "id": "kureas.assistant",
+        "name": "kureas",
+        "fullName": "KUREAS PRA Assistant",
+        "description": "Deterministic fault-tree solving, what-if sensitivity, uncertainty, and WISE evaluations backed by KUREAS-QUANT",
+        "isSticky": true,
+        "commands": [
+          {
+            "name": "inspect",
+            "description": "Summarize the workspace KUREAS project and systems"
+          },
+          {
+            "name": "solve",
+            "description": "Solve a system with KUREAS-QUANT (BDD/MCUB, cut sets, importance)"
+          },
+          {
+            "name": "whatif",
+            "description": "Run a non-mutating what-if failure study (e.g. /whatif ECWS_M1 fail MDP-A_M1)"
+          },
+          {
+            "name": "uncertainty",
+            "description": "Run seeded Monte Carlo uncertainty propagation for a system"
+          }
+        ]
+      }
+    ]
+  }
+}

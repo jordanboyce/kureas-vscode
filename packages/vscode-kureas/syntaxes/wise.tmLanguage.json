@@ -1,0 +1,62 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "KUREAS WISE Evaluation Script",
+  "scopeName": "source.kureas-wise",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#knowledge-tags" },
+    { "include": "#strings" },
+    { "include": "#keywords" },
+    { "include": "#functions" },
+    { "include": "#numbers" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        { "name": "comment.block.wise", "begin": "'''", "end": "'''" },
+        { "name": "comment.line.number-sign.wise", "match": "#.*$" }
+      ]
+    },
+    "knowledge-tags": {
+      "patterns": [
+        {
+          "name": "entity.name.tag.qa.wise",
+          "match": "@(assumption|source|note|todo|question|decision|uncertainty|open|unmodeled)\\b"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        { "name": "string.quoted.double.wise", "begin": "\"", "end": "\"", "patterns": [{ "name": "constant.character.escape.wise", "match": "\\\\." }] }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.wise",
+          "match": "\\b(EVALUATION|CASE|LET|FOR|EACH|IN|IF|ELSE|ASSERT|CHECK|PRINT|TABLE|PLOT|REPORT|SNAPSHOT|VIDEO|PREVENT|CREDIT|NOT\\s+CREDITED|CREDITED|RISK\\s+LEVELS|DISPOSITION|SEED|WITH|ROWS|COLUMNS|OF|AS|AT|TIME|COLOR|PREVENTION|PROBABILITY)\\b"
+        },
+        {
+          "name": "keyword.other.action.wise",
+          "match": "\\b(SOLVE|SYSTEM|FACILITY|IE|SIE|SCHEDULE|FAIL|SET|SCALE|USE\\s+SCRIPT|REDEFINE|IMPORTANCE|UNCERTAINTY|ENDSTATES|ENDSTATE|CUTSETS|BASELINE|OTHERS)\\b"
+        }
+      ]
+    },
+    "functions": {
+      "patterns": [
+        {
+          "name": "support.function.wise",
+          "match": "\\b(SYSTEMS|IENAMES|ENDSTATE|HAZARDS|IES|EVENTS)\\b"
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.wise",
+          "match": "\\b[0-9]+(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?\\b"
+        }
+      ]
+    }
+  }
+}

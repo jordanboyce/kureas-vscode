@@ -1,0 +1,13 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "SAPHIRE MAR-D Logic",
+  "scopeName": "source.kureas-saphire",
+  "patterns": [
+    { "name": "comment.line.asterisk.saphire", "match": "^\\*.*$" },
+    { "name": "keyword.control.eos.saphire", "match": "\\^EOS\\b" },
+    { "name": "keyword.operator.gate.saphire", "match": "\\b(AND|OR|NOR|NAND|NOT|TRAN|INIT|[0-9]+/[0-9]+)\\b" },
+    { "name": "constant.numeric.saphire", "match": "\\b[0-9]+(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?\\b" },
+    { "name": "variable.other.complement.saphire", "match": "/[A-Za-z0-9_-]+" },
+    { "name": "entity.name.section.saphire", "match": "^[^,\\n]+,[^=\\n]+=" }
+  ]
+}

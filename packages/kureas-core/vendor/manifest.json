@@ -1,0 +1,110 @@
+{
+  "extractedAt": "2026-12-17T21:31:07.072Z",
+  "upstreamRepo": "https://github.com/curtlsmith/KUREAS.git",
+  "license": "MIT (Copyright Curtis Lee Smith / Aalo Atomics, Inc.)",
+  "engines": {
+    "kureas-quant.js": {
+      "source": "SYS/KUREAS-SYS.html",
+      "scriptId": "kureas-quant",
+      "version": "1.3.0",
+      "bytes": 135391,
+      "lines": 1942,
+      "sha256": "9daed23da3966cb555d7393d9adb1ebd2e82763f4f1add08e834a4280f0f1b46",
+      "description": "Cut set, logic BDD, MCUB/hybrid quantification, importance measures, Monte Carlo uncertainty engine"
+    },
+    "kureas-howitworks.js": {
+      "source": "SYS/KUREAS-SYS.html",
+      "scriptId": "kureas-howitworks",
+      "version": "0.12.5",
+      "bytes": 219439,
+      "lines": 3262,
+      "sha256": "d31a77e51be92aa926950ab00edb1482be73a23a5cd0b626fa983fd2ed98f291",
+      "description": "HtSW (How the System Works) and HtFW (How the Facility Works) DSL compiler + knowledge tags"
+    },
+    "kureas-saphire.js": {
+      "source": "SYS/KUREAS-SYS.html",
+      "scriptId": "kureas-saphire",
+      "version": "0.7.2",
+      "bytes": 92304,
+      "lines": 1075,
+      "sha256": "58f5de22a3ff3f042670e607ea10d66d7f23dfc722022b44027ceacfacae198d",
+      "description": "SAPHIRE MAR-D (.FTL, .ETL, .BEI, .BED, .BEN, .GTD, .FTC, .SQC) parser and writer"
+    },
+    "kureas-wise.js": {
+      "source": "PROJECT/KUREAS-PROJECT.html",
+      "scriptId": "kureas-wise",
+      "version": "1.9.44",
+      "bytes": 375046,
+      "lines": 3383,
+      "sha256": "85f51fb2551350440d6ee8a532831b29e6bb41b013e9053b4cdaacbaf129d449",
+      "description": "KUREAS-WISE What-If Script Environment parser, evaluator, and reference spec"
+    },
+    "kureas-ftdraw.js": {
+      "source": "SYS/KUREAS-SYS.html",
+      "scriptId": "kureas-ftdraw",
+      "version": "1.8.71",
+      "bytes": 57792,
+      "lines": 311,
+      "sha256": "244bf88a149bc0b049ca9ef5fc23f2f4aaa17de6764057413ad34b7c7b627eef",
+      "description": "Fault tree layout and HTML5 Canvas2D rendering engine"
+    },
+    "jades/rules.js": {
+      "source": "JADES/JADES.html",
+      "scriptId": "jades-rules",
+      "version": "unknown",
+      "bytes": 30066,
+      "lines": 376,
+      "sha256": "137b4cc95151dd7191ad4ee5859069d24b49cb2ad5ac8b2accd781e121271a3a",
+      "description": "JADES SAPHIRE linkage, recovery/post-processing, and end-state partition rule compiler"
+    },
+    "jades/engine.js": {
+      "source": "JADES/JADES.html",
+      "scriptId": "jades-engine",
+      "version": "0.3.44",
+      "bytes": 176656,
+      "lines": 2044,
+      "sha256": "2ec41654b01f7ae3fbd74a7dfdadb79598df604a47980fce8b4500a4da90a129",
+      "description": "JADES SAPHIRE 8 compatible fault-tree, event-tree, sequence, end-state, and SDP solver engine"
+    },
+    "jades/mard.js": {
+      "source": "JADES/JADES.html",
+      "scriptId": "jades-mard",
+      "version": "unknown",
+      "bytes": 51229,
+      "lines": 492,
+      "sha256": "375ae6d2e9cbf8019f6675dfb5936bd46376c84b34084e5e780b7d60cef52268",
+      "description": "JADES SAPHIRE MAR-D flat file archive reader and writer"
+    }
+  },
+  "databases": {
+    "Three_Generic_Data_Sources.relDB": {
+      "source": "Data/Three_Generic_Data_Sources.relDB",
+      "bytes": 77757,
+      "lines": 419,
+      "sha256": "ce401d5cb71cd8190d253c59ae070a1779b589188ca543f31d4a1a941d93a7ed",
+      "description": "EGG-SSRE-8875 Sodium Table 2, NUREG-CR-5500 Vol 3 GE RPS, and NRC-INL 2020 Parameter Estimates"
+    }
+  },
+  "fixtures": {
+    "Three-module-site.KNOW_PROJECT": {
+      "source": "PROJECT/Three-module site example.KNOW_PROJECT",
+      "bytes": 307796,
+      "sha256": "c103c10ac2bd3726593f9ac54cb1188d3f8c0619c50ef3fa1a95a63c55c014ab"
+    },
+    "Example-3-NPP-Cooling.KNOW_SYS": {
+      "source": "Models/SYS/Example-3-Complex-System-NPP-Cooling.KNOW_SYS",
+      "bytes": 16454,
+      "sha256": "63061a8fab87ed2fd1c86185f9603ba72f1a0e61f0d164acc02794e1cd8e7750"
+    },
+    "SAPHIRE_NUREG_Example.KNOW_FTL": {
+      "source": "Models/FTL/SAPHIRE_NUREG_Example.KNOW_FTL",
+      "bytes": 15636,
+      "sha256": "7479028030dbf518e797b575657034b2fa95d5b9c0b114ee2cbea4dd5bf57dd6"
+    },
+    "JADES-DEMO.zip": {
+      "source": "JADES/JADES-DEMO.zip",
+      "bytes": 7457,
+      "sha256": "8f6f16f8135f047417060e6c803e94767b417019ce8c97ecbdae82c3bcecc8e2"
+    }
+  }
+}

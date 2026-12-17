@@ -1,0 +1,74 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "KUREAS How the System Works (HtSW)",
+  "scopeName": "source.kureas-htsw",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#knowledge-tags" },
+    { "include": "#modules" },
+    { "include": "#keywords" },
+    { "include": "#numbers" },
+    { "include": "#identifiers" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        { "name": "comment.block.htsw", "begin": "'''", "end": "'''" },
+        { "name": "comment.line.number-sign.htsw", "match": "#.*$" },
+        { "name": "comment.line.double-slash.htsw", "match": "//.*$" }
+      ]
+    },
+    "knowledge-tags": {
+      "patterns": [
+        {
+          "name": "entity.name.tag.qa.htsw",
+          "match": "@(assumption|source|note|todo|question|decision|uncertainty|open|unmodeled)\\b"
+        }
+      ]
+    },
+    "modules": {
+      "patterns": [
+        {
+          "name": "entity.name.function.module.htsw",
+          "match": "\\[[^\\]]+\\]"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.htsw",
+          "match": "\\b(SYSTEM\\s+WORKS\\s*=|RELIES\\s+ON|IS\\s+TRUE|IS\\s+FALSE|ARE\\s+NOT\\s+IN|ARE\\s+IN|UNLESS|WHEN|IF|THEN|ELSE)\\b"
+        },
+        {
+          "name": "keyword.operator.logical.htsw",
+          "match": "\\b(AND|OR|NOT|WORKS|FAILS)\\b"
+        },
+        {
+          "name": "support.function.gate.htsw",
+          "match": "\\b(COMBINE|ALLWORK|ANYWORK|SUBSYS|CCFMODEL|SEISMIC|FIRE|FLOOD|SPRAY|FAIL|SET)\\b"
+        },
+        {
+          "name": "constant.language.boolean.htsw",
+          "match": "\\b(TRUE|FALSE)\\b"
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.htsw",
+          "match": "\\b[0-9]+(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?\\b"
+        }
+      ]
+    },
+    "identifiers": {
+      "patterns": [
+        {
+          "name": "variable.other.ssc.htsw",
+          "match": "\\b[A-Za-z][A-Za-z0-9_.:-]*\\b"
+        }
+      ]
+    }
+  }
+}

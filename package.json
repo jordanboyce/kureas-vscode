@@ -1,0 +1,21 @@
+{
+  "name": "kureas-vscode-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "VS Code extension suite and MCP server built on the KUREAS probabilistic risk assessment engines",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "extract": "node scripts/extract-engines.mjs",
+    "unpack-demo": "node scripts/unpack-demo.mjs",
+    "package:vsix": "node scripts/package-vsix.mjs",
+    "test": "node --test packages/kureas-core/test/*.test.mjs packages/kureas-mcp/test/*.test.mjs packages/vscode-kureas/test/*.test.mjs",
+    "test:core": "node --test packages/kureas-core/test/*.test.mjs",
+    "test:mcp": "node --test packages/kureas-mcp/test/*.test.mjs",
+    "test:ext": "node --test packages/vscode-kureas/test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

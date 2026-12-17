@@ -1,0 +1,14 @@
+{
+  "name": "@kureas/mcp",
+  "version": "0.1.0",
+  "description": "Model Context Protocol (MCP) server exposing deterministic KUREAS PRA engines to VS Code Copilot, Claude Code, Cursor, and local AI agents",
+  "type": "module",
+  "bin": {
+    "kureas-mcp": "./src/server.mjs"
+  },
+  "main": "src/server.mjs",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

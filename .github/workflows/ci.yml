@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test-and-package:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      - name: Generate demo workspace from bundled fixtures
+        run: npm run unpack-demo
+      - name: Run full test suite (core, JADES, MCP, VS Code extension)
+        run: npm test
+      - name: Build offline VSIX package
+        run: npm run package:vsix
